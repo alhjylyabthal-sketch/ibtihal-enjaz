@@ -103,6 +103,10 @@ renderEvidence(entries,area);area.insertAdjacentHTML('afterbegin','<div class="p
 ];
 $('savePreparedEvidence').onclick=async()=>{if(!confirm('حفظ شاهدَي الاحتماء والتحفيز في مكتبة الشواهد المحلية على هذا الجهاز؟ لن تُرفع صور أو فيديوهات ولن تُحذف الشواهد الحالية.'))return;try{const current=await all();let added=0;for(const e of preparedEvidence){if(current.some(x=>x.id===e.id||x.title===e.title))continue;await save({...e,created:Date.now()+added});added++;}await render();alert(added?'تم حفظ '+added+' من الشواهد في مكتبة الإنجاز على هذا الجهاز.':'الشاهدان موجودان بالفعل في مكتبة الإنجاز.');}catch(err){alert('تعذر حفظ الشواهد. لم يتم حذف أي شاهد سابق.');}};
 const r=indexedDB.open('engaz-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('entries',{keyPath:'id'});r.onsuccess=async()=>{db=r.result;checkboxes();await render();
+if(location.hash==='#save-evidence/remote-math-2026-12-01'){
+const ready={id:'remote-math-2026-12-01',title:'تفعيل حصة الرياضيات عن بُعد – التعلم بالمحسوسات المنزلية',date:'2026-12-01',desc:'الصف الأول الابتدائي. يوم الثلاثاء. اختبار الفصل الخامس والتهيئة للفصل السادس (الجمع). تم توظيف منصة مدرستي وMicrosoft Teams والعرض التعليمي وكتاب الطالب، وتمثيل المجموعات العددية باستخدام المكعبات والأكواب والأغطية المتاحة في المنزل، ومشاركة التطبيقات في دردشة الفصل الافتراضي. الأهداف: مراجعة المهارات السابقة والتهيئة للجمع وتعزيز المشاركة وربط الرياضيات بالبيئة المنزلية.',impact:'تُظهر الشواهد مشاركة الطلاب في التطبيقات العملية وتمثيل المجموعات العددية. لا تتوفر نتائج كمية لقياس التحسن. تُرفق الصور محليًا حفاظًا على الخصوصية.',bands:[3,5,6,10],files:[],created:Date.now()};
+try{const existing=await all();if(!existing.some(x=>x.id===ready.id||(x.title===ready.title&&x.date===ready.date)))await save(ready);await render();alert('تم حفظ تقرير تفعيل الرياضيات عن بُعد في مكتبة الشواهد على هذا الجهاز.');history.replaceState(null,'',location.pathname+location.search);}catch(e){alert('تعذر حفظ التقرير، حاولي مرة أخرى.');}
+}
 if(location.hash==='#add-evidence/compare-10-2026-11-04'){
   const ready={title:'تفعيل أكاديمية الرياضيات الصغيرة في درس مقارنة الأعداد حتى ١٠',
     date:'2026-11-04',
