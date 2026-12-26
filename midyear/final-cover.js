@@ -38,7 +38,7 @@ if(header)header.insertBefore(secondary,document.getElementById('topBack'));
 const shade=document.createElement('div');shade.className='fc-menu-shade';shade.id='fcMenuShade';shade.setAttribute('aria-hidden','true');document.body.append(shade);
 const menu=document.createElement('aside');menu.id='fcMenu';menu.className='fc-menu';menu.setAttribute('aria-label','الأقسام الإضافية');
 menu.innerHTML='<h3>أقسام ملف الإنجاز</h3>'+[
- ['metrics','مؤشرات الإنجاز'],['development','التطوير المهني']
+ ['metrics','مؤشرات الإنجاز'],['development','التطوير المهني'],['form','إضافة شاهد جديد']
 ].map(([p,t])=>'<button type="button" data-fc-menu="'+p+'">'+t+'</button>').join('');
 document.body.append(menu);
 const nav=document.createElement('nav');nav.id='fcBottomNav';nav.className='fc-bottom-nav';nav.setAttribute('aria-label','التنقل بين الأقسام الرئيسية');
